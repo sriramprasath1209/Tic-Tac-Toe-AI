@@ -10,7 +10,7 @@
 [![Tests](https://img.shields.io/badge/Tests-71%20Passed-16A34A?logo=pytest&logoColor=white)](#9-testing)
 [![Status](https://img.shields.io/badge/Status-Active-0EA5E9)](#1-overview)
 
-[Overview](#1-overview) · [Architecture](#4-system-architecture) · [How the AI Works](#5-how-the-ai-works) · [API Docs](#8-api-documentation) · [Screenshot](#10-screenshot) · [Getting Started](#7-getting-started)
+[Overview](#1-overview) · [Architecture](#4-system-architecture) · [How the AI Works](#5-how-the-ai-works) · [API Docs](#8-api-documentation) · [Screenshots](#10-screenshots) · [Getting Started](#7-getting-started)
 
 </div>
 
@@ -33,7 +33,7 @@ The AI engine evaluates future game states recursively via Minimax with alpha-be
 - [7. Getting Started](#7-getting-started)
 - [8. API Documentation](#8-api-documentation)
 - [9. Testing](#9-testing)
-- [10. Screenshot](#10-screenshot)
+- [10. Screenshots](#10-screenshots)
 - [11. Engineering Highlights](#11-engineering-highlights)
 - [12. Challenges and Learnings](#12-challenges-and-learnings)
 - [13. Future Improvements](#13-future-improvements)
@@ -325,9 +325,7 @@ pytest -v
 
 ---
 
-## 10. Screenshot
-
-> **Live Demo:** `[PLACEHOLDER: Add deployed application URL (e.g., Render / Railway / Fly.io) when hosted]`
+## 10. Screenshots
 
 | Main Workspace (`Cool Mist` Theme) | Settings Modal |
 | :---: | :---: |
@@ -336,23 +334,6 @@ pytest -v
 | Full-Screen Match Result Pop-Up | Step-by-Step Match Replay Pop-Up |
 | :---: | :---: |
 | ![Full-screen match result modal showing victory summary and score strip](docs/screenshots/result-popup.jpg) | ![Full-screen match replay modal showing numbered moves and move timeline](docs/screenshots/match-replay.jpg) |
-
-> **Gameplay GIF Placeholder:**
-> ```markdown
-> ![Tic-Tac-Toe AI Gameplay Demo](docs/screenshots/gameplay.gif)
-> ```
-> `[PLACEHOLDER: Record a short gameplay screen capture showing move placement, AI Insights telemetry, and Match Replay, and save it to docs/screenshots/gameplay.gif]`
-
-<details>
-<summary>Additional Recommended Screenshots to Capture (Optional)</summary>
-
-| File Path | What to Capture |
-| :--- | :--- |
-| `docs/screenshots/gameplay.gif` | Full turn cycle: human move, AI thinking indicator, stroke-draw animation, result modal, and replay modal |
-| `docs/screenshots/theme-midnight-slate.png` | Dark theme (`Midnight Slate`) showing a winning 3-in-a-row line highlight |
-| `docs/screenshots/mobile-responsive.png` | Narrow viewport (`375px` or `320px`) confirming touch-friendly board scaling |
-
-</details>
 
 ---
 
