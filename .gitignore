@@ -1,5 +1,30 @@
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Python bytecode & caches
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage & test artifacts
+.coverage
+htmlcov/
+*.cover
+
+# Environment & local config
+.env
+.env.*
+
+# Logs & OS files
+*.log
 .DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
