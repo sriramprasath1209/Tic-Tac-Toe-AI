@@ -325,7 +325,7 @@ pytest -v
 
 ---
 
-## 10. Demo and Screenshots
+## 10. Screenshots
 
 > **Live Demo:** `[PLACEHOLDER: Add deployed application URL (e.g., Render / Railway / Fly.io) when hosted]`
 
