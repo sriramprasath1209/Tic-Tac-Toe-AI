@@ -7,47 +7,16 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.1%2B-111827?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-71%20Passed-16A34A?logo=pytest&logoColor=white)](#11-testing)
-[![Status](https://img.shields.io/badge/Status-Active-0EA5E9)](#3-overview)
+[![Tests](https://img.shields.io/badge/Tests-71%20Passed-16A34A?logo=pytest&logoColor=white)](#9-testing)
+[![Status](https://img.shields.io/badge/Status-Active-0EA5E9)](#1-overview)
 
-[Live Demo](#2-demo) · [Architecture](#6-system-architecture) · [How the AI Works](#7-how-the-ai-works) · [API Docs](#10-api-documentation) · [Getting Started](#9-getting-started)
+[Overview](#1-overview) · [Architecture](#4-system-architecture) · [How the AI Works](#5-how-the-ai-works) · [API Docs](#8-api-documentation) · [Screenshots](#10-demo-and-screenshots) · [Getting Started](#7-getting-started)
 
 </div>
 
 ---
 
-## 2. Demo
-
-> **Live Demo:** `[PLACEHOLDER: Add deployed application URL (e.g., Render / Railway / Fly.io) when hosted]`
-
-| Main Workspace (`Cool Mist` Theme) | Settings Modal |
-| :---: | :---: |
-| ![Tic-Tac-Toe AI main workspace](docs/screenshots/dashboard-main.jpg) | ![Settings modal showing difficulty, symbol, opening move, and theme controls](docs/screenshots/settings-modal.png) |
-
-| Full-Screen Match Result Pop-Up | Step-by-Step Match Replay Pop-Up |
-| :---: | :---: |
-| ![Full-screen match result modal showing victory summary and score strip](docs/screenshots/result-popup.jpg) | ![Full-screen match replay modal showing numbered moves and move timeline](docs/screenshots/match-replay.jpg) |
-
-> **Gameplay GIF Placeholder:**
-> ```markdown
-> ![Tic-Tac-Toe AI Gameplay Demo](docs/screenshots/gameplay.gif)
-> ```
-> `[PLACEHOLDER: Record a short gameplay screen capture showing move placement, AI Insights telemetry, and Match Replay, and save it to docs/screenshots/gameplay.gif]`
-
-<details>
-<summary>Additional Recommended Screenshots to Capture (Optional)</summary>
-
-| File Path | What to Capture |
-| :--- | :--- |
-| `docs/screenshots/gameplay.gif` | Full turn cycle: human move, AI thinking indicator, stroke-draw animation, result modal, and replay modal |
-| `docs/screenshots/theme-midnight-slate.png` | Dark theme (`Midnight Slate`) showing a winning 3-in-a-row line highlight |
-| `docs/screenshots/mobile-responsive.png` | Narrow viewport (`375px` or `320px`) confirming touch-friendly board scaling |
-
-</details>
-
----
-
-## 3. Overview
+## 1. Overview
 
 Tic-Tac-Toe AI is a full-stack web application built to demonstrate deterministic game-tree search, clean three-layer software architecture, and responsive frontend engineering without heavy client-side frameworks. Built during an internship program and presented to engineering peers, the system enforces all game rules, board validation, and outcome detection on a Python Flask backend while keeping the browser focused on rendering and user interaction.
 
@@ -55,25 +24,25 @@ The AI engine evaluates future game states recursively via Minimax with alpha-be
 
 ### Table of Contents
 
-- [2. Demo](#2-demo)
-- [3. Overview](#3-overview)
-- [4. Key Features](#4-key-features)
-- [5. Tech Stack](#5-tech-stack)
-- [6. System Architecture](#6-system-architecture)
-- [7. How the AI Works](#7-how-the-ai-works)
-- [8. Project Structure](#8-project-structure)
-- [9. Getting Started](#9-getting-started)
-- [10. API Documentation](#10-api-documentation)
-- [11. Testing](#11-testing)
-- [12. Engineering Highlights](#12-engineering-highlights)
-- [13. Challenges and Learnings](#13-challenges-and-learnings)
-- [14. Future Improvements](#14-future-improvements)
-- [15. Author](#15-author)
-- [16. License and Acknowledgements](#16-license-and-acknowledgements)
+- [1. Overview](#1-overview)
+- [2. Key Features](#2-key-features)
+- [3. Tech Stack](#3-tech-stack)
+- [4. System Architecture](#4-system-architecture)
+- [5. How the AI Works](#5-how-the-ai-works)
+- [6. Project Structure](#6-project-structure)
+- [7. Getting Started](#7-getting-started)
+- [8. API Documentation](#8-api-documentation)
+- [9. Testing](#9-testing)
+- [10. Demo and Screenshots](#10-demo-and-screenshots)
+- [11. Engineering Highlights](#11-engineering-highlights)
+- [12. Challenges and Learnings](#12-challenges-and-learnings)
+- [13. Future Improvements](#13-future-improvements)
+- [14. Author](#14-author)
+- [15. License and Acknowledgements](#15-license-and-acknowledgements)
 
 ---
 
-## 4. Key Features
+## 2. Key Features
 
 - **Unbeatable Minimax AI (`Hard` Mode)**: Full-depth Minimax search with alpha-beta pruning, depth-weighted scoring (`+10 - depth` / `depth - 10` / `0`), and center-corner-edge move ordering (`4, 0, 2, 6, 8, 1, 3, 5, 7`). Verified via exhaustive game-tree tests to never lose regardless of whether the human plays `X` or `O`, first or second.
 - **Three Difficulty Modes**:
@@ -91,7 +60,7 @@ The AI engine evaluates future game states recursively via Minimax with alpha-be
 
 ---
 
-## 5. Tech Stack
+## 3. Tech Stack
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
@@ -105,7 +74,7 @@ The AI engine evaluates future game states recursively via Minimax with alpha-be
 
 ---
 
-## 6. System Architecture
+## 4. System Architecture
 
 The codebase enforces strict separation across three decoupled layers. The rules module (`backend/game_logic.py`) has zero dependency on the AI engine (`backend/ai_engine.py`), and the browser never computes authoritative win or draw outcomes locally.
 
@@ -147,7 +116,7 @@ flowchart LR
 
 ---
 
-## 7. How the AI Works
+## 5. How the AI Works
 
 ### Minimax with Depth-Weighted Scoring
 
@@ -212,7 +181,7 @@ Because the full 3×3 game tree is searched without heuristic truncation on `Har
 
 ---
 
-## 8. Project Structure
+## 6. Project Structure
 
 ```text
 Tic-Tac-Toe-AI/
@@ -252,7 +221,7 @@ Tic-Tac-Toe-AI/
 
 ---
 
-## 9. Getting Started
+## 7. Getting Started
 
 ### Prerequisites
 
@@ -297,7 +266,7 @@ Tic-Tac-Toe-AI/
 
 ---
 
-## 10. API Documentation
+## 8. API Documentation
 
 | Method | Path | Request Body (JSON) | Success Response (`200 OK`) | Error Codes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -339,7 +308,7 @@ Tic-Tac-Toe-AI/
 
 ---
 
-## 11. Testing
+## 9. Testing
 
 Run the automated test suite from the repository root:
 
@@ -356,7 +325,38 @@ pytest -v
 
 ---
 
-## 12. Engineering Highlights
+## 10. Demo and Screenshots
+
+> **Live Demo:** `[PLACEHOLDER: Add deployed application URL (e.g., Render / Railway / Fly.io) when hosted]`
+
+| Main Workspace (`Cool Mist` Theme) | Settings Modal |
+| :---: | :---: |
+| ![Tic-Tac-Toe AI main workspace](docs/screenshots/dashboard-main.jpg) | ![Settings modal showing difficulty, symbol, opening move, and theme controls](docs/screenshots/settings-modal.png) |
+
+| Full-Screen Match Result Pop-Up | Step-by-Step Match Replay Pop-Up |
+| :---: | :---: |
+| ![Full-screen match result modal showing victory summary and score strip](docs/screenshots/result-popup.jpg) | ![Full-screen match replay modal showing numbered moves and move timeline](docs/screenshots/match-replay.jpg) |
+
+> **Gameplay GIF Placeholder:**
+> ```markdown
+> ![Tic-Tac-Toe AI Gameplay Demo](docs/screenshots/gameplay.gif)
+> ```
+> `[PLACEHOLDER: Record a short gameplay screen capture showing move placement, AI Insights telemetry, and Match Replay, and save it to docs/screenshots/gameplay.gif]`
+
+<details>
+<summary>Additional Recommended Screenshots to Capture (Optional)</summary>
+
+| File Path | What to Capture |
+| :--- | :--- |
+| `docs/screenshots/gameplay.gif` | Full turn cycle: human move, AI thinking indicator, stroke-draw animation, result modal, and replay modal |
+| `docs/screenshots/theme-midnight-slate.png` | Dark theme (`Midnight Slate`) showing a winning 3-in-a-row line highlight |
+| `docs/screenshots/mobile-responsive.png` | Narrow viewport (`375px` or `320px`) confirming touch-friendly board scaling |
+
+</details>
+
+---
+
+## 11. Engineering Highlights
 
 - **Strict Separation of Concerns**: Decoupled presentation (`static/`, `templates/`), rule validation (`backend/game_logic.py`), and search algorithms (`backend/ai_engine.py`) so each layer can be tested and evolved independently.
 - **Server-Side Source of Truth**: Prevented client-side state tampering by enforcing piece-count parity, turn order, and terminal outcomes exclusively on the Python backend.
@@ -366,7 +366,7 @@ pytest -v
 
 ---
 
-## 13. Challenges and Learnings
+## 12. Challenges and Learnings
 
 - **Symmetric Turn-Parity Validation**: Supporting both `AI First` and configurable `Play as X` / `Play as O` required generalizing turn validation from hardcoded `X`/`O` counts to an invariant checking that the active player never already holds more marks than the opponent.
 - **Realistic Pacing Without Slowing Tests**: Adding artificial delays in Python would have slowed exhaustive pytest game-tree runs; isolating turn-pacing delays (`450–1100 ms`) in the frontend controller preserved `0.14s` backend test execution.
@@ -376,7 +376,7 @@ pytest -v
 
 ---
 
-## 14. Future Improvements
+## 13. Future Improvements
 
 - **Generalized `N × N` Grid Support**: Extend the engine to 4×4 or 5×5 boards with depth-limited iterative deepening, heuristic evaluation, and transposition tables.
 - **Real-Time Multiplayer Mode**: Add WebSocket-based player-vs-player rooms alongside the AI engine.
@@ -386,7 +386,7 @@ pytest -v
 
 ---
 
-## 15. Author
+## 14. Author
 
 **Sriramprasath R**  
 B.Tech Information Technology — SRM Institute of Science and Technology, Tiruchirappalli (2024–2028)
@@ -398,7 +398,7 @@ B.Tech Information Technology — SRM Institute of Science and Technology, Tiruc
 
 ---
 
-## 16. License and Acknowledgements
+## 15. License and Acknowledgements
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
