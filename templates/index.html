@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='7') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <span class="brand-icon" aria-hidden="true">
+          <span class="brand-x">X</span>
+          <span class="brand-divider"></span>
+          <span class="brand-o">O</span>
+        </span>
+        <h1 class="app-title">Tic-Tac-Toe AI</h1>
+      </div>
+      <button
+        type="button"
+        id="open-settings-btn"
+        class="btn btn-icon"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="settings-modal"
+      >
+        <svg class="icon-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left Column: Match Pill, Board, Turn Status, Actions -->
+      <section class="play-column" aria-label="Tic-Tac-Toe Game Board">
+        <div class="match-pill" aria-label="Current Score Summary">
+          <div class="pill-side pill-human" id="pill-side-human">
+            <span class="mini-mark mark-x" id="pill-mark-human" aria-hidden="true">✕</span>
+            <span class="pill-name">You</span>
+          </div>
+          <div class="pill-score" aria-label="Session score">
+            <span id="pill-score-human" class="pill-num-x">0</span>
+            <span class="pill-colon">:</span>
+            <span id="pill-score-ai" class="pill-num-o">0</span>
+          </div>
+          <div class="pill-side pill-ai" id="pill-side-ai">
+            <span class="pill-name">AI</span>
+            <span class="mini-mark mark-o" id="pill-mark-ai" aria-hidden="true">◯</span>
+          </div>
+        </div>
+
+        <div
+          id="error-banner"
+          class="error-banner hidden"
+          role="alert"
+        >
+          <span id="error-text"></span>
+        </div>
+
+        <div class="board-card">
+          <div
+            id="board"
+            class="board"
+            role="grid"
+            aria-label="3 by 3 Tic-Tac-Toe board"
+          >
+            <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+            <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+            <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+            <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+            <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+            <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+            <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+            <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+            <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+          </div>
+        </div>
+
+        <div class="turn-prompt" id="turn-indicator" aria-live="polite">
+          <span class="turn-highlight" id="turn-lead">X's turn</span>
+          <span class="turn-sep">—</span>
+          <span id="turn-text">Your move!</span>
+        </div>
+
+        <div class="board-actions">
+          <button type="button" id="new-game-btn" class="btn btn-primary">
+            New Match
+          </button>
+          <button type="button" id="reset-scores-btn" class="btn btn-secondary">
+            Reset Scores
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Game Stats + Move Timeline & AI Insights -->
+      <aside class="sidebar" aria-label="Game Stats and AI Insights">
+        <section class="card stats-card" aria-label="Game Statistics and Move Timeline">
+          <div class="stats-header">
+            <h2 class="card-heading">Game Stats</h2>
+          </div>
+
+          <div class="player-stats-list">
+            <div class="player-stat-row">
+              <div class="player-info">
+                <span class="stat-mark mark-x" id="stat-mark-human" aria-hidden="true">✕</span>
+                <div>
+                  <div class="player-label" id="label-human">You (X)</div>
+                  <div class="player-substatus" id="human-substatus">Your turn</div>
+                </div>
+              </div>
+              <div class="player-wins wins-x" id="wins-wrap-human">Wins: <span id="score-human">0</span></div>
+            </div>
+
+            <div class="player-stat-row">
+              <div class="player-info">
+                <span class="stat-mark mark-o" id="stat-mark-ai" aria-hidden="true">◯</span>
+                <div>
+                  <div class="player-label" id="label-ai">AI (O)</div>
+                  <div class="player-substatus" id="ai-substatus">Waiting...</div>
+                </div>
+              </div>
+              <div class="player-wins wins-o" id="wins-wrap-ai">Wins: <span id="score-ai">0</span></div>
+            </div>
+
+            <div class="player-stat-row">
+              <div class="player-info">
+                <span class="stat-mark mark-draw" aria-hidden="true">=</span>
+                <div>
+                  <div class="player-label">Draws</div>
+                  <div class="player-substatus">Tied matches</div>
+                </div>
+              </div>
+              <div class="player-wins wins-draw">Draws: <span id="score-draws">0</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-section">
+            <h3 class="timeline-heading">Move Timeline</h3>
+            <div class="timeline-box" id="move-timeline" aria-live="polite">
+              <p class="timeline-empty">No moves yet. Place your first mark.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card insights-card" aria-label="AI Search Insights">
+          <div class="insights-header">
+            <h2 class="card-heading">AI Insights</h2>
+            <span class="badge" id="insight-mode-badge">Alpha-Beta</span>
+          </div>
+          <dl class="insights-list">
+            <div class="insight-row">
+              <dt>Difficulty</dt>
+              <dd id="summary-difficulty">Hard</dd>
+            </div>
+            <div class="insight-row">
+              <dt>Opening Move</dt>
+              <dd id="summary-starter">You First (X)</dd>
+            </div>
+            <div class="insight-row">
+              <dt>Nodes Evaluated</dt>
+              <dd id="insight-nodes">—</dd>
+            </div>
+            <div class="insight-row">
+              <dt>Decision Time</dt>
+              <dd id="insight-time">—</dd>
+            </div>
+            <div class="insight-row">
+              <dt>Last AI Cell</dt>
+              <dd id="insight-move">—</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Settings Modal -->
+    <div
+      id="settings-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="settings-modal-title" class="modal-title">Settings</h2>
+            <p class="modal-subtitle">Configure AI difficulty, turn order, and theme.</p>
+          </div>
+          <button
+            type="button"
+            id="close-settings-btn"
+            class="modal-close"
+            aria-label="Close settings"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <section class="settings-section" aria-label="Match Configuration">
+            <h3 class="settings-section-title">Match Configuration</h3>
+
+            <div class="control-group">
+              <span class="control-label" id="difficulty-label">AI Difficulty</span>
+              <div class="segmented-control" role="group" aria-labelledby="difficulty-label">
+                <button type="button" class="seg-btn" data-difficulty="easy" aria-pressed="false">Easy</button>
+                <button type="button" class="seg-btn" data-difficulty="medium" aria-pressed="false">Medium</button>
+                <button type="button" class="seg-btn active" data-difficulty="hard" aria-pressed="true">Hard</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="symbol-label">Your Symbol</span>
+              <div class="segmented-control" role="group" aria-labelledby="symbol-label">
+                <button type="button" class="seg-btn active" data-player-symbol="X" aria-pressed="true">Play as X</button>
+                <button type="button" class="seg-btn" data-player-symbol="O" aria-pressed="false">Play as O</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="starter-label">Opening Move</span>
+              <div class="segmented-control" role="group" aria-labelledby="starter-label">
+                <button type="button" class="seg-btn active" id="starter-human-btn" data-starter="human" aria-pressed="true">You First (X)</button>
+                <button type="button" class="seg-btn" id="starter-ai-btn" data-starter="ai" aria-pressed="false">AI First (O)</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" aria-label="Theme">
+            <h3 class="settings-section-title">Theme</h3>
+            <div class="theme-grid" role="group" aria-label="Background colour theme">
+              <button type="button" class="theme-option active" data-theme-choice="light" aria-pressed="true">
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span class="theme-name">Executive Light</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="mist" aria-pressed="false">
+                <span class="theme-swatch swatch-mist" aria-hidden="true"></span>
+                <span class="theme-name">Cool Mist</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="ivory" aria-pressed="false">
+                <span class="theme-swatch swatch-ivory" aria-hidden="true"></span>
+                <span class="theme-name">Warm Ivory</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="slate" aria-pressed="false">
+                <span class="theme-swatch swatch-slate" aria-hidden="true"></span>
+                <span class="theme-name">Midnight Slate</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="done-settings-btn" class="btn btn-primary modal-done-btn">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Match Result Modal -->
+    <div
+      id="result-modal"
+      class="result-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="result-modal-title"
+    >
+      <div class="result-card" id="result-card">
+        <div class="result-icon-ring" id="result-modal-icon" aria-hidden="true"></div>
+        <h2 id="result-modal-title" class="result-title">You Win!</h2>
+        <p id="result-modal-subtitle" class="result-subtitle"></p>
+
+        <div class="result-score-strip" aria-label="Updated session scores">
+          <div class="result-stat">
+            <span class="result-stat-label" id="result-label-human">You (X)</span>
+            <span class="result-stat-value" id="result-score-human">0</span>
+          </div>
+          <div class="result-stat-divider" aria-hidden="true"></div>
+          <div class="result-stat">
+            <span class="result-stat-label">Draws</span>
+            <span class="result-stat-value" id="result-score-draws">0</span>
+          </div>
+          <div class="result-stat-divider" aria-hidden="true"></div>
+          <div class="result-stat">
+            <span class="result-stat-label" id="result-label-ai">AI (O)</span>
+            <span class="result-stat-value" id="result-score-ai">0</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="result-play-again-btn" class="btn btn-primary">
+            Play Again
+          </button>
+          <button type="button" id="result-view-board-btn" class="btn btn-secondary">
+            View Board
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Match Replay Modal -->
+    <div
+      id="replay-modal"
+      class="result-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="replay-modal-title"
+    >
+      <div class="result-card replay-card" id="replay-card">
+        <div class="replay-header">
+          <div>
+            <h2 id="replay-modal-title" class="replay-title">Match Replay</h2>
+            <p class="replay-subtitle">Step-by-step move playback</p>
+          </div>
+          <span class="replay-status-pill" id="replay-status-text">Preparing...</span>
+        </div>
+
+        <div class="replay-layout">
+          <div
+            id="replay-board"
+            class="replay-board"
+            aria-label="Match replay board"
+          >
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+            <div class="replay-cell"></div>
+          </div>
+
+          <div class="replay-timeline-panel">
+            <h3 class="timeline-heading">Move Timeline</h3>
+            <div class="timeline-box replay-timeline-box" id="replay-timeline">
+              <p class="timeline-empty">Starting replay...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="replay-footer">
+          <button type="button" id="replay-skip-btn" class="btn btn-primary">
+            Skip &amp; New Match
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen-reader live announcer for board updates -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script type="module" src="{{ url_for('static', filename='js/game.js', v='7') }}"></script>
+</body>
+</html>
