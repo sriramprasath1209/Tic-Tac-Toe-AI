@@ -10,7 +10,7 @@
 [![Tests](https://img.shields.io/badge/Tests-71%20Passed-16A34A?logo=pytest&logoColor=white)](#9-testing)
 [![Status](https://img.shields.io/badge/Status-Active-0EA5E9)](#1-overview)
 
-[Overview](#1-overview) · [Architecture](#4-system-architecture) · [How the AI Works](#5-how-the-ai-works) · [API Docs](#8-api-documentation) · [Screenshots](#10-demo-and-screenshots) · [Getting Started](#7-getting-started)
+[Overview](#1-overview) · [Architecture](#4-system-architecture) · [How the AI Works](#5-how-the-ai-works) · [API Docs](#8-api-documentation) · [Screenshot](#10-screenshot) · [Getting Started](#7-getting-started)
 
 </div>
 
@@ -33,7 +33,7 @@ The AI engine evaluates future game states recursively via Minimax with alpha-be
 - [7. Getting Started](#7-getting-started)
 - [8. API Documentation](#8-api-documentation)
 - [9. Testing](#9-testing)
-- [10. Demo and Screenshots](#10-demo-and-screenshots)
+- [10. Screenshot](#10-screenshot)
 - [11. Engineering Highlights](#11-engineering-highlights)
 - [12. Challenges and Learnings](#12-challenges-and-learnings)
 - [13. Future Improvements](#13-future-improvements)
@@ -325,7 +325,7 @@ pytest -v
 
 ---
 
-## 10. Demo and Screenshots
+## 10. Screenshot
 
 > **Live Demo:** `[PLACEHOLDER: Add deployed application URL (e.g., Render / Railway / Fly.io) when hosted]`
 
