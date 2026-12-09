@@ -54,6 +54,9 @@ The AI engine supports three difficulty tiers—from casual play up to an exhaus
   - Top match score pill and balanced **Game Stats** rows for `You`, `AI`, and `Draws`.
   - Numbered corner move badges (`1`–`9`) on placed cells paired with a fixed-height scrollable **Move Timeline**.
   - Live **AI Insights** displaying the active search mode, nodes evaluated, decision time (`ms`), and last selected cell.
+- **Full-Screen Result & Step-by-Step Replay Modals**:
+  - Animated match result popup showing outcome, move count, updated score strip, **Play Again**, and **View Board**.
+  - Dedicated **Match Replay** popup that plays back each move onto a replay grid alongside the **Move Timeline** and stays open until you click **Skip & New Match** / **New Match**.
 - **Accessible, Responsive Frontend**:
   - Sequential SVG stroke-draw animations for `X` and `O` (with `prefers-reduced-motion` support).
   - Realistic client-side thinking pacing (`450–1100 ms` scaled by difficulty) with safe cancellation on match reset.
@@ -125,6 +128,12 @@ Tic-Tac-Toe/
 │   ├── config.py              # Symbols, winning lines, difficulty settings, status constants
 │   ├── game_logic.py          # Board validation, turn parity, move application, outcomes
 │   └── ai_engine.py           # Depth-scored Minimax with alpha-beta pruning & difficulty modes
+├── docs/
+│   └── screenshots/           # Application UI screenshots for documentation
+│       ├── dashboard-main.jpg # Main game workspace, Game Stats, and AI Insights
+│       ├── settings-modal.png # Settings modal (difficulty, symbol, opening move, theme)
+│       ├── result-popup.jpg   # Full-screen match result modal
+│       └── match-replay.jpg   # Full-screen step-by-step match replay modal
 ├── static/
 │   ├── css/
 │   │   └── style.css          # Multi-theme CSS variables, animations, responsive layout
@@ -351,14 +360,15 @@ pytest -v
 
 ## Screenshots and Demo
 
-> *No screenshot assets are currently committed to the repository. Capture screenshots into `docs/screenshots/` before publishing.*
+| Main Game Workspace | Settings Modal |
+| :---: | :---: |
+| ![Main Game Workspace](docs/screenshots/dashboard-main.jpg) | ![Settings Modal](docs/screenshots/settings-modal.png) |
+| **3×3 Board, Game Stats, Move Timeline & AI Insights** | **Difficulty, Symbol, Opening Move & Theme Selector** |
 
-| View | Planned Asset Path |
-| :--- | :--- |
-| Desktop Board & Game Stats (`Executive Light`) | `docs/screenshots/desktop-light.png` |
-| Settings Modal & Theme Selector | `docs/screenshots/settings-modal.png` |
-| Winning Line Highlight & `Midnight Slate` Theme | `docs/screenshots/desktop-win-slate.png` |
-| Mobile Responsive Layout (`320px+`) | `docs/screenshots/mobile-view.png` |
+| Match Result Pop-Up | Match Replay Pop-Up |
+| :---: | :---: |
+| ![Match Result Pop-Up](docs/screenshots/result-popup.jpg) | ![Match Replay Pop-Up](docs/screenshots/match-replay.jpg) |
+| **Full-Screen Animated Outcome & Session Score Strip** | **Step-by-Step Replay Board & Highlighted Move Timeline** |
 
 ---
 
@@ -372,7 +382,8 @@ pytest -v
    - **Opening Move**: `You First` or `AI First`.
    - **Theme**: `Executive Light`, `Cool Mist`, `Warm Ivory`, or `Midnight Slate`.
 4. Track round-by-round move coordinates in **Move Timeline** and search statistics in **AI Insights**.
-5. Use **New Match** to start a fresh board while retaining session scores, or **Reset Scores** to zero the scoreboard.
+5. When a match ends, use **Play Again** in the result popup to start immediately, or click **View Board** to watch a step-by-step **Match Replay** and then click **New Match** when ready.
+6. Use **New Match** or **Reset Scores** below the board at any time to start fresh or reset session counters.
 
 ---
 
